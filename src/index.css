@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  /* ElectroScope color tokens */
+  --color-page-bg: #111827;       /* gray-900 — page background */
+  --color-card-bg: #1F2937;       /* gray-800 — card/panel background */
+  --color-accent: #3B82F6;        /* blue-500 — primary accent */
+
+  /* Score cell colors */
+  --color-score-red: #EF4444;
+  --color-score-yellow: #F59E0B;
+  --color-score-green: #10B981;
+
+  /* Candidate palette */
+  --color-candidate-1: #3B82F6;   /* blue */
+  --color-candidate-2: #F97316;   /* orange */
+  --color-candidate-3: #10B981;   /* green */
+  --color-candidate-4: #8B5CF6;   /* purple */
+}
+
+/* Dark mode is controlled via the `dark` class on <html> */
+@variant dark (&:where(.dark, .dark *));
+
+html {
+  color-scheme: dark;
+}
+
+html.dark {
+  background-color: #111827;
+  color: #F9FAFB;
+}
+
+html.light {
+  background-color: #F9FAFB;
+  color: #111827;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Tab fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 150ms ease-out both;
+}
+
+/* Navbar gradient shift */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradientShift {
+  animation: gradientShift 3s ease infinite;
+}
